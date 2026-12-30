@@ -3,6 +3,7 @@
 Plain HTML, CSS and two small scripts. No build step: open `index.html`, or serve the folder with GitHub Pages.
 
 - `index.html`: all text, authors and links. Once the paper is on arXiv, fill in the comments marked PAPER LINK and BIBTEX.
+- After changing `style.css`, `site.js` or `curves.js`, change its `?v=` in `index.html`, so browsers load the new file.
 - `site.js`: the numbers behind the bars, and the drawing of the charts.
 - `curves.js`: the learning curves, computed from the study's per-seed data.
 - `media/share.jpg`: the picture shown when the link is shared.
