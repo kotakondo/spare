@@ -120,18 +120,22 @@ strong { display: block; font-size: clamp(56px, 7.4vw, 88px); line-height: 1; le
 .big { margin-top: 32px; text-align: center; }
 .big p { margin-top: 8px; }
 
-.scroll { overflow-x: auto; margin-top: 56px; }
 .note + .note { margin-top: 16px; }
-table { width: 100%; border-collapse: collapse; }
-td { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nb { white-space: nowrap; }
 .ci { white-space: nowrap; }
-th, td { padding: 16px 12px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
-th:first-child { text-align: left; padding-left: 0; }
-thead th { font-weight: 600; border-color: #000; }
-.us th { font-weight: 700; }
-.us th, .us td { background: var(--tint); }
-.us th:first-child, th:first-child { padding-left: 12px; }
+table { width: 100%; max-width: 860px; margin: 56px auto 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+th, td { height: 84px; padding: 8px; text-align: center; font-weight: 400; }
+thead th { height: 48px; font-size: 18px; font-weight: 600; }
+thead td { height: 48px; }
+tbody td { font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); }
+tbody th { text-align: left; font-size: 20px; font-weight: 600; padding-left: 20px; border-top: 1px solid var(--line); }
+tbody th::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 10px; background: var(--sac); }
+.echo th::before { background: var(--echo); }
+.us th::before { background: var(--spare); }
+td small { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
+.us th, .us td { background: var(--tint); border-top-color: transparent; }
+.us th { font-weight: 700; border-radius: 12px 0 0 12px; }
+.us td:last-child { border-radius: 0 12px 12px 0; }
 
 .narrow h2 { margin-bottom: 32px; }
 pre { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; padding: 22px; font: 15px/1.6 Menlo, Consolas, monospace; }
@@ -139,7 +143,7 @@ footer { margin-top: 120px; padding-block: 28px; font-size: 15px; border-top: 1p
 
 @media (max-width: 620px) {
   body { font-size: 17px; }
-  nav .wrap { gap: 16px; font-size: 14px; }
+  nav .wrap { gap: 13px; font-size: 14px; }
   #envs { grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 48px; }
   .three { grid-template-columns: 1fr; gap: 44px; }
   .big { gap: 28px; }
@@ -148,7 +152,11 @@ footer { margin-top: 120px; padding-block: 28px; font-size: 15px; border-top: 1p
   .path i { margin-inline: 2px; }
   .box { font-size: 14px; padding: 6px; }
   .actor { grid-column: 1; grid-row: auto; padding: 28px 20px; }
-  table { font-size: 14px; }
-  th, td { padding: 12px 4px; }
+  th, td { height: 72px; padding: 6px 2px; }
+  thead th { font-size: 15px; }
+  tbody td { font-size: 18px; }
+  tbody th { font-size: 16px; padding-left: 8px; }
+  tbody th::before { width: 9px; height: 9px; margin-right: 6px; }
+  td small { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

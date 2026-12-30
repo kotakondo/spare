@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=ecf0a915">
+<link rel="stylesheet" href="style.css?v=82a076ba">
 </head>
 <body>
 <!-- Before the arXiv number exists, the Paper button says "coming soon". Afterwards: fill PAPER LINK and BIBTEX below. -->
@@ -23,6 +23,7 @@
     <a class="logo" href="#top">SPARE</a>
     <a class="link" href="#results">Results</a>
     <a class="link" href="#method">Method</a>
+    <a class="link" href="#benchmark">Benchmark</a>
     <a class="link" href="#cite">Cite</a>
   </div>
 </nav>
@@ -139,21 +140,22 @@
   <p class="note">PickCube, end-to-end GPU-hours to 95% success, compared with SAC with the same DINOv3 encoder. Where rendering and encoding are cheaper, the saving shrinks: on a newer GPU, an RTX PRO 6000, SPARE saves 67% on StackCube and 56% on Push-T, and is level with SAC on PickCube.</p>
 </section>
 
-<section class="wrap">
-  <h2>Comparison with Echo</h2>
-  <p class="lead">Echo is the closest existing method. It also renders a tenth of the frames in our experiments, but its image-based actor learns from those frames only.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>GPU-hours to 95%</th><th>PickCube</th><th>StackCube</th><th>Push-T</th></tr></thead>
+<section id="benchmark" class="wrap">
+  <h2>Benchmark</h2>
+  <p class="lead">GPU-hours to 95% success. Lower is better.</p>
+  <table>
+    <thead><tr><td></td><th>PickCube</th><th>StackCube</th><th>Push-T</th></tr></thead>
     <tbody>
-      <tr><th>SAC</th><td>0.632</td><td class="failed">1.859*</td><td>0.979</td></tr>
-      <tr><th>Echo</th><td class="best">0.311</td><td class="failed">≥ 0.563*</td><td class="failed">≥ 0.534*</td></tr>
+      <tr class="sac"><th>SAC</th><td>0.632</td><td class="failed">1.859<small>1 of 5 seeds failed</small></td><td>0.979</td></tr>
+      <tr class="echo"><th>Echo</th><td class="best">0.311</td><td class="failed">≥ 0.563<small>5 of 5 seeds failed</small></td><td class="failed">≥ 0.534<small>5 of 5 seeds failed</small></td></tr>
       <tr class="us"><th>SPARE</th><td>0.366</td><td class="best">0.319</td><td class="best">0.280</td></tr>
     </tbody>
-  </table></div>
+  </table>
+  <h3 class="sub">Every seed</h3>
   <div class="three" id="seeds"></div>
   <p class="key"><span><i class="dot"></i>One seed</span><span><i class="dot open"></i>Never reached 95%</span><span><i class="cross">×</i>Reached, then fell again</span><span><i class="tick"></i>Median</span></p>
-  <p class="note"><span class="failed">*</span> Failed seeds. SAC on StackCube: 1 of 5 never reached 95%. Echo on StackCube: 3 of 5 never reached 95%, and 2 of 5 fell again. Echo on Push-T: 5 of 5 never reached 95%. Every run is limited to 480 iterations (7.9 million steps); ≥ marks a lower bound. Bold: lowest. A hollow dot stands at its cost at the limit, which differs between the methods.</p>
-  <p class="note">On PickCube, SPARE and Echo are level: five seeds do not separate them. No public code was available to us, so Echo is our own implementation. SPARE was tuned more than the baselines.</p>
+  <p class="note">End-to-end medians of five seeds. Bold: lowest. ≥ marks a lower bound. Every run is limited to 480 iterations (7.9 million steps). A failed seed never reached 95% within this limit, or reached it and fell again. A hollow dot stands at its cost at the limit, which differs between the methods.</p>
+  <p class="note">Echo also renders a tenth of the frames in our experiments, but its image-based actor learns from those frames only. No public code was available to us, so Echo is our own implementation. On PickCube, SPARE and Echo are level: five seeds do not separate them. SPARE was tuned more than the baselines.</p>
 </section>
 
 <section class="wrap narrow">
