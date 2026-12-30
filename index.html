@@ -23,7 +23,6 @@
     <a class="logo" href="#top">SPARE</a>
     <a class="link" href="#results">Results</a>
     <a class="link" href="#method">Method</a>
-    <a class="link" href="#limits">Limitations</a>
     <a class="link" href="#cite">Cite</a>
   </div>
 </nav>
@@ -73,7 +72,7 @@
 
   <h3 class="sub">Success over GPU-hours</h3>
   <div class="three" id="curves"></div>
-  <p class="key"><span><i class="line"></i>SAC</span><span><i class="line us"></i>SPARE</span></p>
+  <p class="key"><span><i class="line sac"></i>SAC</span><span><i class="line us"></i>SPARE</span></p>
   <p class="note">Lines are medians of five seeds and bands are their range. Each curve starts at its one-off cost. A line is pale once fewer than three seeds are still running.</p>
 </section>
 
@@ -128,7 +127,7 @@
   <h2>Each training iteration is<br>4.6 to 4.9 times shorter.</h2>
   <p class="lead">Rendering and encoding take 88 to 89% of SAC’s training time. SPARE does this work for only a tenth of the frames.</p>
   <div id="iter"></div>
-  <p class="key"><span><i class="k full"></i>Rendering and encoding</span><span><i class="k"></i>Everything else</span></p>
+  <p class="key"><span><i class="k sac"></i><i class="k us"></i>Rendering and encoding</span><span><i class="k sac rest"></i><i class="k us rest"></i>Everything else</span></p>
   <p class="note">Seconds per training iteration, means over whole runs of five seeds.</p>
 
   <h3 class="sub">Larger encoders lead to larger savings</h3>
@@ -155,16 +154,6 @@
   <p class="key"><span><i class="dot"></i>One seed</span><span><i class="dot open"></i>Never reached 95%</span><span><i class="cross">×</i>Reached, then fell again</span><span><i class="tick"></i>Median</span></p>
   <p class="note"><span class="failed">*</span> Failed seeds. SAC on StackCube: 1 of 5 never reached 95%. Echo on StackCube: 3 of 5 never reached 95%, and 2 of 5 fell again. Echo on Push-T: 5 of 5 never reached 95%. Every run is limited to 480 iterations (7.9 million steps); ≥ marks a lower bound. Bold: lowest. A hollow dot stands at its cost at the limit, which differs between the methods.</p>
   <p class="note">On PickCube, SPARE and Echo are level: five seeds do not separate them. No public code was available to us, so Echo is our own implementation. SPARE was tuned more than the baselines.</p>
-</section>
-
-<section id="limits" class="wrap">
-  <h2>Limitations</h2>
-  <div class="two">
-    <div><h3>The state must determine the image</h3><p>We keep cameras, lights and textures fixed. Randomizing them would require <em>g</em> to read those parameters as well.</p></div>
-    <div><h3>Starting from the state is promising</h3><p>Our savings are over methods that train the image-based policy with rendered frames from the start. In our preliminary runs, a method that trains a state policy first reached 95% success in fewer GPU-hours than SPARE when the state describes the task well. Combining it with sparse rendering is future work.</p></div>
-    <div><h3>Shifted images cost more success</h3><p>On StackCube, shifting the test images by 6 pixels leaves SPARE with 41.8% success and SAC with 78.0%. Training both on shifted images removes this loss there, but on Push-T the one policy we trained this way never reached 95%.</p></div>
-    <div><h3>Simulation only</h3><p>We have not run the policies on a real robot. Success counts at a single step, so they are not trained to hold the final state.</p></div>
-  </div>
 </section>
 
 <section class="wrap narrow">

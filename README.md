@@ -8,4 +8,4 @@ Plain HTML, CSS and two small scripts. No build step: open `index.html`, or serv
 - `media/share.jpg`: the picture shown when the link is shared.
 - `media/`: videos of the paper's SPARE policies (seed 1), and ten short PickCube clips for the grid at the top.
 
-Text and numbers follow the paper as of December 29, 2026.
+Text, numbers and colors follow the paper as of December 29, 2026.

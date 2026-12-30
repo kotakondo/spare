@@ -17,13 +17,13 @@ const width = (v, max, room) => `calc((100% - ${room}px) * ${v / max})`;
 document.getElementById('hours').innerHTML = hours.map(h => {
   const bar = (name, v, cls) =>
     `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 1.859, 62)}"></i><b>${v.toFixed(3)}</b></div></div>`;
-  return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours<br>${h.ci}</p>${bar('SAC', h.sac, '')}${bar('SPARE', h.spare, 'us')}</div>`;
+  return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours<br>${h.ci}</p>${bar('SAC', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
 }).join('');
 
 document.getElementById('iter').innerHTML = iterations.map(t => {
   const bar = (name, v, cls) =>
     `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v.see, 25.89, 66)}"></i><i class="rest" style="width:${width(v.all - v.see, 25.89, 66)}"></i><b>${v.label || v.all.toFixed(1) + ' s'}</b></div></div>`;
-  return `<h3>${t.task}</h3>${bar('SAC', t.sac, '')}${bar('SPARE', t.spare, 'us')}`;
+  return `<h3>${t.task}</h3>${bar('SAC', t.sac, 'sac')}${bar('SPARE', t.spare, 'us')}`;
 }).join('');
 
 // Learning curves, drawn at the width of their column.
