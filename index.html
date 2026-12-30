@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SPARE project page</title>
+<meta name="description" content="SPARE renders a tenth of the frames, predicts the image features of the rest from the simulator state, and trains one image-based policy on every simulation step.">
+<meta property="og:title" content="SPARE: Fast Visual Reinforcement Learning with Sparse Rendering">
+<meta property="og:description" content="Render a tenth of the frames, predict the rest: 42 to 83% fewer GPU-hours than SAC on three ManiSkill tasks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kotakondo.github.io/spare/">
+<meta property="og:image" content="https://kotakondo.github.io/spare/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Before the arXiv number exists, the Paper button says "coming soon". Afterwards: fill PAPER LINK and BIBTEX below. -->
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">SPARE</a>
+    <a class="link" href="#results">Results</a>
+    <a class="link" href="#method">Method</a>
+    <a class="link" href="#limits">Limitations</a>
+    <a class="link" href="#cite">Cite</a>
+  </div>
+</nav>
+
+<main id="top">
+<header class="wrap center">
+  <h1>Render a tenth.<br>Predict the rest.</h1>
+  <p class="title">SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p>
+
+  <!-- AUTHORS: the number after each name points to the list below. -->
+  <p class="authors">
+    <span>Kota Kondo<sup>1</sup></span>
+    <span>Lakshay Sharma<sup>2</sup></span>
+    <span>Chongkai Gao<sup>3</sup></span>
+    <span>Hojune Kim<sup>1</sup></span>
+    <span>Weirui Ye<sup>4</sup></span>
+    <span>Brian Anthony<sup>2</sup></span>
+    <span>Yilun Du<sup>5</sup></span>
+    <span>Li Fei-Fei<sup>3</sup></span>
+    <span>Mac Schwager<sup>1</sup></span>
+  </p>
+  <p class="affil">
+    <span><sup>1</sup>Stanford Aeronautics and Astronautics</span>
+    <span><sup>2</sup>MIT Mechanical Engineering</span>
+    <span><sup>3</sup>Stanford Computer Science</span>
+    <span><sup>4</sup>MIT CSAIL</span>
+    <span><sup>5</sup>Harvard University</span>
+  </p>
+
+  <!-- PAPER LINK: replace the span with <a class="button" href="https://arxiv.org/abs/...">Paper</a> -->
+  <p class="buttons">
+    <span class="button">Paper (coming soon)</span>
+    <a class="button" href="https://github.com/kotakondo/spare_code">Code</a>
+  </p>
+</header>
+
+<figure class="wrap wide">
+  <div id="envs" role="img" aria-label="One hundred simulated environments. Ten show a rendered robot arm working with a cube. The other ninety are empty squares."></div>
+  <figcaption>Each square is one simulated environment. SPARE renders one in ten. In the others, a small network predicts the image features from the simulator state. The policy learns from every step of all of them.</figcaption>
+</figure>
+
+<section id="results" class="wrap">
+  <h2>95% success with<br>42 to 83% fewer <span class="nb">GPU-hours.</span></h2>
+  <p class="lead">Compared with SAC, our standard visual RL baseline, which renders and encodes every frame.</p>
+  <div class="three" id="hours"></div>
+  <p class="note">End-to-end GPU-hours to 95% success, one-off setup included, evaluations not counted. Medians of five seeds; brackets are bootstrap 95% intervals of the saving. PickCube ran on an RTX 3090, the other two on an RTX 4090. One of SAC’s five seeds on StackCube never reached 95% within the limit of 480 iterations (7.9 million steps). SPARE reached it in all 15 runs.</p>
+
+  <h3 class="sub">Success over GPU-hours</h3>
+  <div class="three" id="curves"></div>
+  <p class="key"><span><i class="line"></i>SAC</span><span><i class="line us"></i>SPARE</span></p>
+  <p class="note">Lines are medians of five seeds and bands are their range. Each curve starts at its one-off cost. A line is pale once fewer than three seeds are still running.</p>
+</section>
+
+<section class="wrap">
+  <h2>The trained policies.</h2>
+  <p class="lead">At test time, the policy takes images and the robot’s own joint readings. It does not need the simulator state.</p>
+  <div class="three videos">
+    <figure>
+      <video src="media/pick_cube_external.mp4" poster="media/pick_cube_external.jpg" autoplay muted loop playsinline aria-label="External view: a robot arm picks up a red cube and brings it to a green goal"></video>
+      <video src="media/pick_cube_wrist.mp4" poster="media/pick_cube_wrist.jpg" autoplay muted loop playsinline aria-label="Wrist view of the same episodes"></video>
+      <figcaption><b>PickCube</b>Bring the cube to the green goal.</figcaption>
+    </figure>
+    <figure>
+      <video src="media/stack_cube_external.mp4" poster="media/stack_cube_external.jpg" autoplay muted loop playsinline aria-label="External view: a robot arm stacks a red cube on a green cube"></video>
+      <video src="media/stack_cube_wrist.mp4" poster="media/stack_cube_wrist.jpg" autoplay muted loop playsinline aria-label="Wrist view of the same episodes"></video>
+      <figcaption><b>StackCube</b>Stack the red cube on the green one.</figcaption>
+    </figure>
+    <figure>
+      <video src="media/push_t_external.mp4" poster="media/push_t_external.jpg" autoplay muted loop playsinline aria-label="External view: a robot arm pushes a red T-shaped block onto a gray target"></video>
+      <video src="media/push_t_wrist.mp4" poster="media/push_t_wrist.jpg" autoplay muted loop playsinline aria-label="Wrist view of the same episodes"></video>
+      <figcaption><b>Push-T</b>Push the T onto its gray target.</figcaption>
+    </figure>
+  </div>
+  <p class="note">Three successful episodes of SPARE per task, at half speed. Top: external camera. Bottom: wrist camera. The clips are drawn wider and sharper than the 224 by 224 pixel images that the policy reads.</p>
+</section>
+
+<section id="method" class="wrap">
+  <h2>The simulator already knows<br>the state behind every image.</h2>
+  <p class="lead">So the features of a frozen encoder can be predicted from the state, without rendering.</p>
+
+  <div class="flow">
+    <div class="path">
+      <p class="who"><b>10%</b> of the environments</p>
+      <span class="box">Render</span><i></i><span class="box">Frozen DINOv3<br>and compressor</span><i></i><span class="box out">Real features</span>
+    </div>
+    <div class="path">
+      <p class="who"><b>90%</b> of the environments</p>
+      <span class="box">Simulator state</span><i></i><span class="box ours">Predictor <em>g</em></span><i></i><span class="box out">Predicted features</span>
+    </div>
+    <div class="actor"><span><b>One image-based actor</b>acts and learns in every environment</span></div>
+  </div>
+
+  <div class="three steps">
+    <div><h3>Compress</h3><p>Train a compressor that makes the features of a frozen DINOv3 encoder compact. Its objective is to predict the ground-truth state.</p></div>
+    <div><h3>Predict</h3><p>Train a small network, <em>g</em>, to predict these compact features from the simulator state. It needs no additional rendering.</p></div>
+    <div><h3>Learn</h3><p>Train the policy with RL in every environment. The rendered frames keep training <em>g</em>, so it stays accurate as the policy changes.</p></div>
+  </div>
+  <p class="note">The first two stages run once per task and take 3.5 to 7 GPU-minutes in total. All comparisons include them.</p>
+</section>
+
+<section class="wrap">
+  <h2>Each training iteration is<br>4.6 to 4.9 times shorter.</h2>
+  <p class="lead">Rendering and encoding take 88 to 89% of SAC’s training time. SPARE does this work for only a tenth of the frames.</p>
+  <div id="iter"></div>
+  <p class="key"><span><i class="k full"></i>Rendering and encoding</span><span><i class="k"></i>Everything else</span></p>
+  <p class="note">Seconds per training iteration, means over whole runs of five seeds.</p>
+
+  <h3 class="sub">Larger encoders lead to larger savings</h3>
+  <div class="three big">
+    <div><strong>42%</strong><p>fewer GPU-hours with ViT-S<br><span class="ci">[30, 70]</span>, five seeds</p></div>
+    <div><strong>70%</strong><p>with ViT-B<br><span class="ci">[66, 77]</span>, three seeds</p></div>
+    <div><strong>78%</strong><p>with ViT-L<br>one seed</p></div>
+  </div>
+  <p class="note">PickCube, end-to-end GPU-hours to 95% success, compared with SAC with the same DINOv3 encoder. Where rendering and encoding are cheaper, the saving shrinks: on a newer GPU, an RTX PRO 6000, SPARE saves 67% on StackCube and 56% on Push-T, and is level with SAC on PickCube.</p>
+</section>
+
+<section class="wrap">
+  <h2>Comparison with Echo</h2>
+  <p class="lead">Echo is the closest existing method. It also renders a tenth of the frames in our experiments, but its image-based actor learns from those frames only.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>GPU-hours to 95%</th><th>PickCube</th><th>StackCube</th><th>Push-T</th></tr></thead>
+    <tbody>
+      <tr><th>SAC</th><td>0.632</td><td class="failed">1.859*</td><td>0.979</td></tr>
+      <tr><th>Echo</th><td class="best">0.311</td><td class="failed">≥ 0.563*</td><td class="failed">≥ 0.534*</td></tr>
+      <tr class="us"><th>SPARE</th><td>0.366</td><td class="best">0.319</td><td class="best">0.280</td></tr>
+    </tbody>
+  </table></div>
+  <div class="three" id="seeds"></div>
+  <p class="key"><span><i class="dot"></i>One seed</span><span><i class="dot open"></i>Never reached 95%</span><span><i class="cross">×</i>Reached, then fell again</span><span><i class="tick"></i>Median</span></p>
+  <p class="note"><span class="failed">*</span> Failed seeds. SAC on StackCube: 1 of 5 never reached 95%. Echo on StackCube: 3 of 5 never reached 95%, and 2 of 5 fell again. Echo on Push-T: 5 of 5 never reached 95%. Every run is limited to 480 iterations (7.9 million steps); ≥ marks a lower bound. Bold: lowest. A hollow dot stands at its cost at the limit, which differs between the methods.</p>
+  <p class="note">On PickCube, SPARE and Echo are level: five seeds do not separate them. No public code was available to us, so Echo is our own implementation. SPARE was tuned more than the baselines.</p>
+</section>
+
+<section id="limits" class="wrap">
+  <h2>Limitations</h2>
+  <div class="two">
+    <div><h3>The state must determine the image</h3><p>We keep cameras, lights and textures fixed. Randomizing them would require <em>g</em> to read those parameters as well.</p></div>
+    <div><h3>Starting from the state is promising</h3><p>Our savings are over methods that train the image-based policy with rendered frames from the start. In our preliminary runs, a method that trains a state policy first reached 95% success in fewer GPU-hours than SPARE when the state describes the task well. Combining it with sparse rendering is future work.</p></div>
+    <div><h3>Shifted images cost more success</h3><p>On StackCube, shifting the test images by 6 pixels leaves SPARE with 41.8% success and SAC with 78.0%. Training both on shifted images removes this loss there, but on Push-T the one policy we trained this way never reached 95%.</p></div>
+    <div><h3>Simulation only</h3><p>We have not run the policies on a real robot. Success counts at a single step, so they are not trained to hold the final state.</p></div>
+  </div>
+</section>
+
+<section class="wrap narrow">
+  <h2>Abstract</h2>
+  <p>Reinforcement learning (RL) from images is known to be slow, because every environment renders a frame at every step and every frame passes through a vision encoder. With a frozen DINOv3 encoder, rendering and encoding take 88 to 89% of the training time of soft actor-critic (SAC). We propose SPARE (SPArse REndering), a training scheme that renders only a fraction of the frames, while its image-based policy learns from every simulation step. A lightweight network predicts the image features of all other frames from the simulator state. A single image-based actor learns from rendered and predicted features together. The simulator state is needed only in training: at test time, the policy takes images and proprioception. On three ManiSkill tasks, SPARE reaches 95% success with 42, 83 and 71% fewer GPU-hours than SAC. In addition, larger encoders lead to larger savings. On PickCube, SPARE needs 42% fewer GPU-hours than SAC with ViT-S, and 70% fewer with the larger <span class="nb">ViT-B.</span></p>
+</section>
+
+<section id="cite" class="wrap narrow">
+  <h2>Cite</h2>
+  <!-- BIBTEX: add the arXiv number (arXiv:XXXX.XXXXX) and check the year. -->
+  <pre>@article{kondo2026spare,
+  title   = {{SPARE}: Fast Visual Reinforcement Learning
+             with Sparse Rendering},
+  author  = {Kondo, Kota and Sharma, Lakshay and Gao, Chongkai
+             and Kim, Hojune and Ye, Weirui and Anthony, Brian
+             and Du, Yilun and Fei-Fei, Li and Schwager, Mac},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+</section>
+</main>
+
+<footer class="wrap"><p>SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p></footer>
+
+<script src="curves.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

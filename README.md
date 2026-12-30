@@ -1,0 +1,11 @@
+# SPARE project page
+
+Plain HTML, CSS and two small scripts. No build step: open `index.html`, or serve the folder with GitHub Pages.
+
+- `index.html`: all text, authors and links. Once the paper is on arXiv, fill in the comments marked PAPER LINK and BIBTEX.
+- `site.js`: the numbers behind the bars, and the drawing of the charts.
+- `curves.js`: the learning curves, computed from the study's per-seed data.
+- `media/share.jpg`: the picture shown when the link is shared.
+- `media/`: videos of the paper's SPARE policies (seed 1), and ten short PickCube clips for the grid at the top.
+
+Text and numbers follow the paper as of December 29, 2026.
