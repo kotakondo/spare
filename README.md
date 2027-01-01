@@ -7,6 +7,6 @@ Plain HTML, CSS and two small scripts. No build step: open `index.html`, or serv
 - `site.js`: the numbers behind the bars, and the drawing of the charts.
 - `curves.js`: the learning curves (Figures 5, 7 and 8), computed from the study's per-seed data.
 - `media/share.jpg`: the picture shown when the link is shared.
-- `media/`: videos of the paper's SPARE policies (seed 1), and ten short PickCube clips for the grid at the top.
+- `media/`: videos of the SPARE policies, and ten short PickCube clips for the grid at the top.
 
 Text, numbers and colors follow the paper as of January 1, 2027.

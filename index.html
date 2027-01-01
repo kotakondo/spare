@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9e8582cd">
+<link rel="stylesheet" href="style.css?v=f544e69f">
 </head>
 <body>
 <!-- Before the arXiv number exists, the Paper button says "coming soon". Afterwards: fill PAPER LINK and BIBTEX below. -->
@@ -171,8 +171,8 @@
   <h2>It also works on<br>a walking robot.</h2>
   <p class="lead">A quadruped walks to a green ball. Only the camera on its body shows where the ball is.</p>
   <div class="walk">
-    <figure><img src="media/anymal_outside.jpg" width="960" height="640" alt="A red four-legged robot walks toward a green ball"><figcaption>The robot, from outside</figcaption></figure>
-    <figure><img src="media/anymal_onboard.jpg" width="224" height="224" alt="The green ball, seen by the camera on the robot"><figcaption>What its camera sees</figcaption></figure>
+    <figure><video src="media/anymal_external.mp4" poster="media/anymal_external.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A red four-legged robot walks to a green ball"></video><figcaption>The robot, from outside</figcaption></figure>
+    <figure><video src="media/anymal_camera.mp4" poster="media/anymal_camera.jpg" width="448" height="448" autoplay muted loop playsinline aria-label="The green ball comes closer, seen by the camera on the robot"></video><figcaption>What its camera sees</figcaption></figure>
   </div>
   <div class="split">
     <div id="walk"></div>
@@ -181,6 +181,10 @@
   </div>
   <p class="note">AnymalC-Reach, end-to-end GPU-hours to 95% success on an RTX 4090. Thick lines are medians of five seeds and thin lines are the seeds, averaged over three evaluations in a row. Both methods reach 95% on all five seeds. Training is less stable here than on the manipulation tasks. Without the camera, the same learner succeeds in at most 35% of the episodes.</p>
   <p class="note">We also tried six other locomotion tasks, with one to three seeds each. The picture there is mixed. SPARE is cheaper on a walking ant and on a second quadruped, neither method is clearly ahead on a running ant and on two hopper tasks, and SAC is clearly better at keeping a humanoid upright.</p>
+  <div class="walk pair">
+    <figure><video src="media/go2.mp4" poster="media/go2.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A white four-legged robot walks to a green ball"></video><figcaption>SPARE on UnitreeGo2-Reach</figcaption></figure>
+    <figure><video src="media/ant_walk.mp4" poster="media/ant_walk.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A four-legged ant walks over a grid floor"></video><figcaption>SPARE on AntWalk</figcaption></figure>
+  </div>
 </section>
 
 <section class="wrap">
