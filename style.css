@@ -64,7 +64,9 @@ section { padding-top: clamp(96px, 14vw, 176px); }
 .one { fill: none; stroke: var(--sac); opacity: 0.4; }
 .one.spare { stroke: var(--spare); }
 .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 28px; margin-top: 64px; }
+.four video { border-radius: 12px; margin-bottom: 14px; }
 .four h3 { margin-bottom: 2px; }
+.four .goal-text { margin-bottom: 8px; }
 .four p { font-size: 16px; min-height: 3em; }
 .four p b { font-weight: 700; white-space: nowrap; }
 .four .failed { font-size: 14px; min-height: 1.5em; margin-bottom: 10px; }

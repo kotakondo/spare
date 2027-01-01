@@ -58,16 +58,16 @@ document.getElementById('curves').innerHTML = Object.keys(curves).map(t =>
 
 // Seven further tasks: Table 10 of the paper. failed = what happened when a seed of a shown number failed.
 const further = [
-  { task: 'PullCube', text: '<b>32% fewer</b> <span class="nb">GPU-hours</span><br>[28, 37]' },
-  { task: 'PegInsertion', text: '<b>60% fewer</b> <span class="nb">GPU-hours</span><br>[54, 81]', failed: 'SAC: 1 of 5 seeds failed' },
-  { task: 'LiftPegUpright', text: '<b>50% fewer</b> <span class="nb">GPU-hours</span><br>[47, 76]', failed: 'SAC: 1 of 5 seeds failed' },
-  { task: 'PullCubeTool', text: '<b>Level</b>, 25% fewer<br>[−120, 56]', failed: 'Both: 1 of 5 seeds failed' },
-  { task: 'PokeCube', text: '<b>Not solved</b>', failed: 'Seeds at 95%: SAC 0, SPARE 1' },
-  { task: 'PlaceSphere', text: '<b>Not solved</b>', failed: 'Seeds at 95%: SAC 0, SPARE 0' },
-  { task: 'RollBall', text: '<b>Not solved</b>', failed: 'Seeds at 95%: SAC 0, SPARE 0' },
+  { task: 'PullCube', clip: 'pull_cube', goal: 'Pull the cube onto the target.', text: '<b>32% fewer</b> <span class="nb">GPU-hours</span><br>[28, 37]' },
+  { task: 'PegInsertion', clip: 'peg_insertion', goal: 'Insert the peg into the hole.', text: '<b>60% fewer</b> <span class="nb">GPU-hours</span><br>[54, 81]', failed: 'SAC: 1 of 5 seeds failed' },
+  { task: 'LiftPegUpright', clip: 'lift_peg_upright', goal: 'Stand the peg upright.', text: '<b>50% fewer</b> <span class="nb">GPU-hours</span><br>[47, 76]', failed: 'SAC: 1 of 5 seeds failed' },
+  { task: 'PullCubeTool', clip: 'pull_cube_tool', goal: 'Pull a far cube closer with a tool.', text: '<b>Level</b>, 25% fewer<br>[−120, 56]', failed: 'Both: 1 of 5 seeds failed' },
+  { task: 'PokeCube', clip: 'poke_cube', goal: 'Push the cube to the target with a peg.', text: '<b>Not reliable yet</b>', failed: 'Seeds at 95%: SAC 0, SPARE 1' },
+  { task: 'PlaceSphere', clip: 'place_sphere', goal: 'Place the ball in the bin.', text: '<b>Not reliable yet</b>', failed: 'Seeds at 95%: SAC 0, SPARE 0' },
+  { task: 'RollBall', clip: 'roll_ball', goal: 'Roll the ball to the target.', text: '<b>Not reliable yet</b>', failed: 'Seeds at 95%: SAC 0, SPARE 0' },
 ];
 document.getElementById('further').innerHTML = further.map(t =>
-  `<div><h3>${t.task}</h3><p>${t.text}</p><p class="failed">${t.failed || ''}</p><svg data-task="${t.task}" role="img" aria-label="Success over GPU-hours on ${t.task}"></svg></div>`).join('');
+  `<div><video src="media/${t.clip}.mp4" poster="media/${t.clip}.jpg" width="768" height="768" autoplay muted loop playsinline aria-label="${t.task}: ${t.goal}"></video><h3>${t.task}</h3><p class="goal-text">${t.goal}</p><p>${t.text}</p><p class="failed">${t.failed || ''}</p><svg data-task="${t.task}" role="img" aria-label="Success over GPU-hours on ${t.task}"></svg></div>`).join('');
 
 // Every seed: end-to-end GPU-hours. open = never reached 95%, fell = reached it and fell again.
 const seeds = [
