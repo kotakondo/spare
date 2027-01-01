@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6b2c39a7">
+<link rel="stylesheet" href="style.css?v=7d0b9499">
 </head>
 <body>
 <!-- Before the arXiv number exists, the Paper button says "coming soon". Afterwards: fill PAPER LINK and BIBTEX below. -->
@@ -67,11 +67,11 @@
 </figure>
 
 <section id="results" class="wrap">
-  <h2>95% success with<br>42 to 83% fewer <span class="nb">GPU-hours.</span></h2>
-  <p class="lead">On three manipulation tasks, compared with SAC, our standard visual RL baseline, which renders and encodes every frame.</p>
-  <div class="three" id="hours"></div>
-  <p class="note">End-to-end GPU-hours to 95% success, all pretraining included, evaluations not counted. Medians of five seeds; brackets are bootstrap 95% intervals of the saving. PickCube ran on an RTX 3090, the other two on an RTX 4090. One of SAC’s five seeds on StackCube never reached 95% within the limit of 480 iterations (7.9 million steps). SPARE reached it in all 15 runs.</p>
-
+  <h2>95% success with<br>25 to 83% fewer <span class="nb">GPU-hours.</span></h2>
+  <p class="lead">On seven manipulation tasks and one locomotion task, compared with SAC, our standard visual RL baseline, which renders and encodes every frame.</p>
+  <div class="four" id="hours"></div>
+  <p class="note">End-to-end GPU-hours to 95% success, all pretraining included, evaluations not counted. Medians of five seeds; brackets are bootstrap 95% intervals of the saving. These are the eight tasks that both methods solve. On PullCubeTool, the seeds vary too much to tell the two apart.</p>
+  <p class="note">One of five seeds failed for SAC on StackCube, PegInsertion and LiftPegUpright, and for both methods on PullCubeTool. Every run is limited to 480 iterations (7.9 million steps) on the first three tasks and to 1.5 GPU-hours of training on the next four. PickCube ran on an RTX 3090, StackCube, Push-T and AnymalC-Reach on an RTX 4090, and the others on an RTX PRO 6000.</p>
   <h3 class="sub">Success over GPU-hours</h3>
   <div class="three" id="curves"></div>
   <p class="key"><span><i class="line sac"></i>SAC</span><span><i class="line us"></i>SPARE</span></p>
@@ -226,6 +226,6 @@
 <footer class="wrap"><p>SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p></footer>
 
 <script src="curves.js?v=b0686aee"></script>
-<script src="site.js?v=d1b9d75c"></script>
+<script src="site.js?v=30d5bcd0"></script>
 </body>
 </html>

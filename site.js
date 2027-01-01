@@ -1,8 +1,13 @@
-// Numbers from the paper: Table 2 (GPU-hours), Section 4.2 (savings), Figure 6 and the study's data (time per iteration).
+// Numbers from the paper: Figure 1b, Tables 2 and 10 and Section 4.5 (GPU-hours), Section 4.2 (savings), Figure 6 and the study's data (time per iteration).
 const hours = [
-  { task: 'PickCube',  saving: 42, ci: '[30, 70]', sac: 0.632, spare: 0.366 },
+  { task: 'PickCube', saving: 42, ci: '[30, 70]', sac: 0.632, spare: 0.366 },
   { task: 'StackCube', saving: 83, ci: '[72, 87]', sac: 1.859, spare: 0.319 },
-  { task: 'Push-T',    saving: 71, ci: '[68, 75]', sac: 0.979, spare: 0.280 },
+  { task: 'Push-T', saving: 71, ci: '[68, 75]', sac: 0.979, spare: 0.280 },
+  { task: 'PegInsertion', saving: 60, ci: '[54, 81]', sac: 0.743, spare: 0.296 },
+  { task: 'LiftPegUpright', saving: 50, ci: '[47, 76]', sac: 0.748, spare: 0.374 },
+  { task: 'PullCube', saving: 33, ci: '[28, 37]', sac: 0.161, spare: 0.109 },
+  { task: 'PullCubeTool', saving: 25, ci: '[−120, 56], level', sac: 1.196, spare: 0.894 },
+  { task: 'AnymalC-Reach', saving: 58, ci: '[20, 78]', sac: 1.352, spare: 0.567 },
 ];
 // see = rendering + encoding, all = the whole iteration, label = the paper's rounding where it differs
 const iterations = [
@@ -58,7 +63,7 @@ document.getElementById('curves').innerHTML = Object.keys(curves).map(t =>
 
 // Seven further tasks: Table 10 of the paper. failed = what happened when a seed of a shown number failed.
 const further = [
-  { task: 'PullCube', clip: 'pull_cube', goal: 'Pull the cube onto the target.', text: '<b>32% fewer</b> <span class="nb">GPU-hours</span><br>[28, 37]' },
+  { task: 'PullCube', clip: 'pull_cube', goal: 'Pull the cube onto the target.', text: '<b>33% fewer</b> <span class="nb">GPU-hours</span><br>[28, 37]' },
   { task: 'PegInsertion', clip: 'peg_insertion', goal: 'Insert the peg into the hole.', text: '<b>60% fewer</b> <span class="nb">GPU-hours</span><br>[54, 81]', failed: 'SAC: 1 of 5 seeds failed' },
   { task: 'LiftPegUpright', clip: 'lift_peg_upright', goal: 'Stand the peg upright.', text: '<b>50% fewer</b> <span class="nb">GPU-hours</span><br>[47, 76]', failed: 'SAC: 1 of 5 seeds failed' },
   { task: 'PullCubeTool', clip: 'pull_cube_tool', goal: 'Pull a far cube closer with a tool.', text: '<b>Level</b>, 25% fewer<br>[−120, 56]', failed: 'Both: 1 of 5 seeds failed' },
