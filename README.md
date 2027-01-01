@@ -5,8 +5,8 @@ Plain HTML, CSS and two small scripts. No build step: open `index.html`, or serv
 - `index.html`: all text, authors and links. Once the paper is on arXiv, fill in the comments marked PAPER LINK and BIBTEX.
 - After changing `style.css`, `site.js` or `curves.js`, change its `?v=` in `index.html`, so browsers load the new file.
 - `site.js`: the numbers behind the bars, and the drawing of the charts.
-- `curves.js`: the learning curves, computed from the study's per-seed data.
+- `curves.js`: the learning curves (Figures 5, 7 and 8), computed from the study's per-seed data.
 - `media/share.jpg`: the picture shown when the link is shared.
 - `media/`: videos of the paper's SPARE policies (seed 1), and ten short PickCube clips for the grid at the top.
 
-Text, numbers and colors follow the paper as of December 29, 2026.
+Text, numbers and colors follow the paper as of January 1, 2027.

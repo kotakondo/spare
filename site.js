@@ -20,6 +20,12 @@ document.getElementById('hours').innerHTML = hours.map(h => {
   return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours<br>${h.ci}</p>${bar('SAC', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
 }).join('');
 
+// Locomotion: Section 4.5.
+document.getElementById('walk').innerHTML =
+  `<strong>58%</strong><p>fewer GPU-hours<br>[20, 78]</p>` +
+  [['SAC', 1.352, 'sac'], ['SPARE', 0.567, 'us']].map(([name, v, cls]) =>
+    `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 1.352, 62)}"></i><b>${v.toFixed(3)}</b></div></div>`).join('');
+
 document.getElementById('iter').innerHTML = iterations.map(t => {
   const bar = (name, v, cls) =>
     `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v.see, 25.89, 66)}"></i><i class="rest" style="width:${width(v.all - v.see, 25.89, 66)}"></i><b>${v.label || v.all.toFixed(1) + ' s'}</b></div></div>`;
@@ -27,12 +33,14 @@ document.getElementById('iter').innerHTML = iterations.map(t => {
 }).join('');
 
 // Learning curves, drawn at the width of their column.
-const ticks = { PickCube: [0, 0.5, 1], StackCube: [0, 1, 2], 'Push-T': [0, 0.5, 1] };
+const allCurves = { ...curves, ...moreCurves };
+const ticks = { StackCube: [0, 1, 2], PullCube: [0, 0.1, 0.2], 'AnymalC-Reach': [0, 1, 2] }; // the others: 0, 0.5, 1
 function drawCurve(svg) {
-  const c = curves[svg.dataset.task], W = svg.clientWidth, H = 230, L = 34, R = 6, T = 10, B = 46;
+  const c = allCurves[svg.dataset.task], W = svg.clientWidth, H = svg.clientHeight, L = 34, R = 6, T = 10, B = 46;
   const x = v => L + (W - L - R) * v / c.max, y = v => H - B - (H - B - T) * v / 100;
   const path = (pts, k) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
   const series = name => {
+    if (c[name + 'Seeds']) return c[name + 'Seeds'].map(p => `<path class="one ${name}" d="${path(p, 1)}"/>`).join('') + `<path class="med ${name}" d="${path(c[name], 1)}"/>`;
     const pts = c[name], cut = pts.findIndex(p => p[0] > c[name + 'Pale']), n = cut < 0 ? pts.length : cut;
     return `<path class="band ${name}" d="${path(pts, 3)}${path([...pts].reverse(), 2).replace('M', 'L')}Z"/>` +
       `<path class="med ${name}" d="${path(pts.slice(0, n), 1)}"/><path class="med pale ${name}" d="${path(pts.slice(Math.max(n - 1, 0)), 1)}"/>`;
@@ -42,11 +50,24 @@ function drawCurve(svg) {
     `<line class="goal" x1="${L}" x2="${W - R}" y1="${y(95)}" y2="${y(95)}"/>` + series('sac') + series('spare') +
     `<path class="axis" d="M${L},${T}V${H - B}H${W - R}"/>` +
     [0, 50, 95].map(v => `<text x="${L - 7}" y="${y(v) + 5}" text-anchor="end">${v}</text>`).join('') +
-    ticks[svg.dataset.task].map(v => `<text x="${x(v)}" y="${H - B + 19}" text-anchor="middle">${v}</text>`).join('') +
+    (ticks[svg.dataset.task] || [0, 0.5, 1]).map(v => `<text x="${x(v)}" y="${H - B + 19}" text-anchor="middle">${v}</text>`).join('') +
     `<text x="${(L + W - R) / 2}" y="${H - 5}" text-anchor="middle">GPU-hours</text>`;
 }
 document.getElementById('curves').innerHTML = Object.keys(curves).map(t =>
   `<div><h3>${t}</h3><p class="axisname">Success (%)</p><svg data-task="${t}" role="img" aria-label="Success over GPU-hours on ${t}. SPARE rises to 95% well before SAC."></svg></div>`).join('');
+
+// Seven further tasks: Table 10 of the paper. failed = what happened when a seed of a shown number failed.
+const further = [
+  { task: 'PullCube', text: '<b>32% fewer</b> <span class="nb">GPU-hours</span><br>[28, 37]' },
+  { task: 'PegInsertion', text: '<b>60% fewer</b> <span class="nb">GPU-hours</span><br>[54, 81]', failed: 'SAC: 1 of 5 seeds failed' },
+  { task: 'LiftPegUpright', text: '<b>50% fewer</b> <span class="nb">GPU-hours</span><br>[47, 76]', failed: 'SAC: 1 of 5 seeds failed' },
+  { task: 'PullCubeTool', text: '<b>Level</b>, 25% fewer<br>[−120, 56]', failed: 'Both: 1 of 5 seeds failed' },
+  { task: 'PokeCube', text: '<b>Not solved</b>', failed: 'Seeds at 95%: SAC 0, SPARE 1' },
+  { task: 'PlaceSphere', text: '<b>Not solved</b>', failed: 'Seeds at 95%: SAC 0, SPARE 0' },
+  { task: 'RollBall', text: '<b>Not solved</b>', failed: 'Seeds at 95%: SAC 0, SPARE 0' },
+];
+document.getElementById('further').innerHTML = further.map(t =>
+  `<div><h3>${t.task}</h3><p>${t.text}</p><p class="failed">${t.failed || ''}</p><svg data-task="${t.task}" role="img" aria-label="Success over GPU-hours on ${t.task}"></svg></div>`).join('');
 
 // Every seed: end-to-end GPU-hours. open = never reached 95%, fell = reached it and fell again.
 const seeds = [
@@ -75,7 +96,7 @@ function drawSeeds(svg) {
 document.getElementById('seeds').innerHTML = seeds.map(t =>
   `<div><h3>${t.task}</h3><svg data-seeds="${t.task}" role="img" aria-label="GPU-hours to 95% success of every seed on ${t.task}"></svg></div>`).join('');
 const resize = new ResizeObserver(entries => entries.forEach(e => (e.target.dataset.task ? drawCurve : drawSeeds)(e.target)));
-document.querySelectorAll('#curves svg, #seeds svg').forEach(s => resize.observe(s));
+document.querySelectorAll('svg[data-task], #seeds svg').forEach(s => resize.observe(s));
 
 // One hundred environments, ten of them rendered: two in each row of twenty, one in each row of ten.
 const rendered = [3, 16, 28, 31, 45, 52, 67, 79, 80, 94];

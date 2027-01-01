@@ -61,6 +61,21 @@ section { padding-top: clamp(96px, 14vw, 176px); }
 .pale { opacity: 0.35; }
 .band { fill: var(--sac); opacity: 0.2; }
 .band.spare { fill: var(--spare); opacity: 0.2; }
+.one { fill: none; stroke: var(--sac); opacity: 0.4; }
+.one.spare { stroke: var(--spare); }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 28px; margin-top: 64px; }
+.four h3 { margin-bottom: 2px; }
+.four p { font-size: 16px; min-height: 3em; }
+.four p b { font-weight: 700; white-space: nowrap; }
+.four .failed { font-size: 14px; min-height: 1.5em; margin-bottom: 10px; }
+.four svg { display: block; width: 100%; height: 190px; font-size: 13px; }
+.four + .key, .split .key { justify-content: center; }
+.walk { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; margin-top: 64px; }
+.walk img { border-radius: 12px; }
+.walk figure:last-child img { aspect-ratio: 1; image-rendering: auto; }
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; margin-top: 56px; align-items: center; }
+.split svg { display: block; width: 100%; height: 260px; font-size: 14px; }
+.split strong + p { margin: 10px 0 26px; }
 #seeds { margin-top: 56px; }
 #seeds svg { display: block; width: 100%; height: 226px; font-size: 14px; }
 #seeds circle, .dot { stroke-width: 2; }
@@ -132,6 +147,8 @@ tbody th { text-align: left; font-size: 20px; font-weight: 600; padding-left: 20
 tbody th::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 10px; background: var(--sac); }
 .echo th::before { background: var(--echo); }
 .us th::before { background: var(--spare); }
+.share th::before { display: none; }
+th small { display: block; font-size: 14px; font-weight: 400; }
 td small { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
 .us th, .us td { background: var(--tint); border-top-color: transparent; }
 .us th { font-weight: 700; border-radius: 12px 0 0 12px; }
@@ -141,11 +158,18 @@ td small { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0;
 pre { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; padding: 22px; font: 15px/1.6 Menlo, Consolas, monospace; }
 footer { margin-top: 120px; padding-block: 28px; font-size: 15px; border-top: 1px solid var(--line); }
 
+@media (max-width: 900px) { .four { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) {
   body { font-size: 17px; }
   nav .wrap { gap: 13px; font-size: 14px; }
   #envs { grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 48px; }
-  .three { grid-template-columns: 1fr; gap: 44px; }
+  .more { display: none; }
+  .three, .split { grid-template-columns: 1fr; gap: 44px; }
+  .four { grid-template-columns: 1fr 1fr; gap: 36px 16px; }
+  .four h3 { font-size: 18px; }
+  .four p { font-size: 15px; }
+  .four .failed { min-height: 3em; }
+  .walk { gap: 12px; }
   .big { gap: 28px; }
   .flow { grid-template-columns: 1fr; gap: 28px; }
   .path { grid-template-columns: 1fr 16px 1.15fr 16px 1.05fr; }

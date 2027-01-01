@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=82a076ba">
+<link rel="stylesheet" href="style.css?v=9e8582cd">
 </head>
 <body>
 <!-- Before the arXiv number exists, the Paper button says "coming soon". Afterwards: fill PAPER LINK and BIBTEX below. -->
@@ -24,6 +24,8 @@
     <a class="link" href="#results">Results</a>
     <a class="link" href="#method">Method</a>
     <a class="link" href="#benchmark">Benchmark</a>
+    <a class="link more" href="#further-tasks">More tasks</a>
+    <a class="link more" href="#locomotion">Locomotion</a>
     <a class="link" href="#cite">Cite</a>
   </div>
 </nav>
@@ -66,9 +68,9 @@
 
 <section id="results" class="wrap">
   <h2>95% success with<br>42 to 83% fewer <span class="nb">GPU-hours.</span></h2>
-  <p class="lead">Compared with SAC, our standard visual RL baseline, which renders and encodes every frame.</p>
+  <p class="lead">On three manipulation tasks, compared with SAC, our standard visual RL baseline, which renders and encodes every frame.</p>
   <div class="three" id="hours"></div>
-  <p class="note">End-to-end GPU-hours to 95% success, one-off setup included, evaluations not counted. Medians of five seeds; brackets are bootstrap 95% intervals of the saving. PickCube ran on an RTX 3090, the other two on an RTX 4090. One of SAC’s five seeds on StackCube never reached 95% within the limit of 480 iterations (7.9 million steps). SPARE reached it in all 15 runs.</p>
+  <p class="note">End-to-end GPU-hours to 95% success, all pretraining included, evaluations not counted. Medians of five seeds; brackets are bootstrap 95% intervals of the saving. PickCube ran on an RTX 3090, the other two on an RTX 4090. One of SAC’s five seeds on StackCube never reached 95% within the limit of 480 iterations (7.9 million steps). SPARE reached it in all 15 runs.</p>
 
   <h3 class="sub">Success over GPU-hours</h3>
   <div class="three" id="curves"></div>
@@ -157,9 +159,48 @@
   <p class="note">Echo also renders a tenth of the frames in our experiments, but its image-based actor learns from those frames only. No public code was available to us, so Echo is our own implementation. On PickCube, SPARE and Echo are level: five seeds do not separate them. SPARE was tuned more than the baselines.</p>
 </section>
 
+<section id="further-tasks" class="wrap">
+  <h2>Seven more tasks.</h2>
+  <p class="lead">The method and the networks stay the same. SPARE is clearly cheaper than SAC on three tasks and level on one. Neither method solves the other three reliably yet.</p>
+  <div class="four" id="further"></div>
+  <p class="key"><span><i class="line sac"></i>SAC</span><span><i class="line us"></i>SPARE</span></p>
+  <p class="note">Success (%) over end-to-end GPU-hours on an RTX PRO 6000. Lines are medians of five seeds and bands are their range. Every run is limited to 1.5 GPU-hours of training. The scale of the hours differs on PullCube.</p>
+</section>
+
+<section id="locomotion" class="wrap">
+  <h2>It also works on<br>a walking robot.</h2>
+  <p class="lead">A quadruped walks to a green ball. Only the camera on its body shows where the ball is.</p>
+  <div class="walk">
+    <figure><img src="media/anymal_outside.jpg" width="960" height="640" alt="A red four-legged robot walks toward a green ball"><figcaption>The robot, from outside</figcaption></figure>
+    <figure><img src="media/anymal_onboard.jpg" width="224" height="224" alt="The green ball, seen by the camera on the robot"><figcaption>What its camera sees</figcaption></figure>
+  </div>
+  <div class="split">
+    <div id="walk"></div>
+    <div><p class="axisname">Success (%)</p><svg data-task="AnymalC-Reach" role="img" aria-label="Success over GPU-hours on AnymalC-Reach. SPARE rises to 95% before SAC."></svg>
+    <p class="key"><span><i class="line sac"></i>SAC</span><span><i class="line us"></i>SPARE</span></p></div>
+  </div>
+  <p class="note">AnymalC-Reach, end-to-end GPU-hours to 95% success on an RTX 4090. Thick lines are medians of five seeds and thin lines are the seeds, averaged over three evaluations in a row. Both methods reach 95% on all five seeds. Training is less stable here than on the manipulation tasks. Without the camera, the same learner succeeds in at most 35% of the episodes.</p>
+  <p class="note">We also tried six other locomotion tasks, with one to three seeds each. The picture there is mixed. SPARE is cheaper on a walking ant and on a second quadruped, neither method is clearly ahead on a running ant and on two hopper tasks, and SAC is clearly better at keeping a humanoid upright.</p>
+</section>
+
+<section class="wrap">
+  <h2>Why render a tenth?</h2>
+  <p class="lead">With fewer rendered frames, each iteration is shorter, but learning takes more of them. With none, nothing is learned.</p>
+  <table class="share">
+    <thead><tr><td></td><th>PickCube</th><th>StackCube</th><th>Push-T</th></tr></thead>
+    <tbody>
+      <tr><th>100%<small>SAC</small></th><td>0.632</td><td class="failed">1.859<small>1 of 5 seeds failed</small></td><td>0.979</td></tr>
+      <tr><th>0%</th><td class="failed">never</td><td class="failed">never</td><td class="failed">never</td></tr>
+      <tr><th>2.5%</th><td>0.538</td><td>0.362</td><td>0.312</td></tr>
+      <tr class="us"><th>10%<small>SPARE</small></th><td class="best">0.366</td><td class="best">0.319</td><td class="best">0.280</td></tr>
+    </tbody>
+  </table>
+  <p class="note">GPU-hours to 95% success by the share of frames rendered during RL, medians. Lower is better. SAC and SPARE have five seeds, 2.5% has three and 0% has one. Every run is limited to 480 iterations (7.9 million steps). On StackCube and Push-T, 2.5% and 10% are level. We did not test shares between 10 and 100%.</p>
+</section>
+
 <section class="wrap narrow">
   <h2>Abstract</h2>
-  <p>Reinforcement learning (RL) from images is known to be slow, because every environment renders a frame at every step and every frame passes through a vision encoder. With a frozen DINOv3 encoder, rendering and encoding take 88 to 89% of the training time of soft actor-critic (SAC). We propose SPARE (SPArse REndering), a training scheme that renders only a fraction of the frames, while its image-based policy learns from every simulation step. A lightweight network predicts the image features of all other frames from the simulator state. A single image-based actor learns from rendered and predicted features together. The simulator state is needed only in training: at test time, the policy takes images and proprioception. On three ManiSkill tasks, SPARE reaches 95% success with 42, 83 and 71% fewer GPU-hours than SAC. In addition, larger encoders lead to larger savings. On PickCube, SPARE needs 42% fewer GPU-hours than SAC with ViT-S, and 70% fewer with the larger <span class="nb">ViT-B.</span></p>
+  <p>Reinforcement learning (RL) from images is known to be slow, because every environment renders a frame at every step and every frame passes through a vision encoder. With a frozen DINOv3 encoder, rendering and encoding take 88 to 89% of the training time of soft actor-critic (SAC). We propose SPARE (SPArse REndering), a training scheme for vision-based robot manipulation that renders only a fraction of the frames, while its image-based policy learns from every simulation step. A lightweight network predicts the image features of all other frames from the simulator state. A single image-based actor learns from rendered and predicted features together. The simulator state is needed only in training: at test time, the policy takes images and proprioception. On three ManiSkill manipulation tasks, SPARE reaches 95% success with 42, 83 and 71% fewer GPU-hours than SAC. These GPU-hours include all pretraining before RL. On a locomotion task, where a quadruped walks to a target that only its onboard camera shows, it needs 58% fewer. In addition, larger encoders lead to larger savings. On PickCube, SPARE needs 42% fewer GPU-hours than SAC with ViT-S, and 70% fewer with the larger <span class="nb">ViT-B.</span></p>
 </section>
 
 <section id="cite" class="wrap narrow">
@@ -179,7 +220,7 @@
 
 <footer class="wrap"><p>SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p></footer>
 
-<script src="curves.js?v=0ab7c262"></script>
-<script src="site.js?v=54bf5ae7"></script>
+<script src="curves.js?v=b0686aee"></script>
+<script src="site.js?v=9bbe315a"></script>
 </body>
 </html>
