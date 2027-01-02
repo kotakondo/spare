@@ -31,13 +31,13 @@ const width = (v, max, room) => `calc((100% - ${room}px) * ${v / max})`;
 document.getElementById('hours').innerHTML = hours.map(h => {
   const bar = (name, v, cls) =>
     `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 1.859, 78)}"></i><b>${v.toFixed(3)}</b></div></div>`;
-  return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours</p>${bar('Standard RL', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
+  return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours</p>${bar('SAC', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
 }).join('');
 
 document.getElementById('iter').innerHTML = iterations.map(t => {
   const bar = (name, v, cls) =>
     `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 25.9, 82)}"></i><b>${v.toFixed(1)} s</b></div></div>`;
-  return `<div><h3>${t.task}</h3><strong>${t.faster.toFixed(1)}×</strong><p>shorter</p>${bar('Standard RL', t.sac, 'sac')}${bar('SPARE', t.spare, 'us')}</div>`;
+  return `<div><h3>${t.task}</h3><strong>${t.faster.toFixed(1)}×</strong><p>shorter</p>${bar('SAC', t.sac, 'sac')}${bar('SPARE', t.spare, 'us')}</div>`;
 }).join('');
 
 // Learning curves, drawn at the width of their column.
