@@ -101,3 +101,10 @@ document.getElementById('mini').innerHTML = Array.from({ length: 100 }, (_, i) =
 const dim = () => document.body.classList.toggle('reading', scrollY > innerHeight * 0.5);
 addEventListener('scroll', dim, { passive: true });
 dim();
+
+// The button in the menu switches between bright and dark; the browser remembers the choice.
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement, theme = root.dataset.theme === 'dark' ? 'bright' : 'dark';
+  root.dataset.theme = theme;
+  try { localStorage.theme = theme; } catch {}
+});

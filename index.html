@@ -13,7 +13,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=91dc0581">
+<script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+<link rel="stylesheet" href="style.css?v=3539bf3a">
 </head>
 <body>
 <video class="behind" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -27,7 +28,8 @@
     <a class="link more" href="#locomotion">Locomotion</a>
     <a class="link" href="#method">Method</a>
     <a class="link" href="#benchmark">Benchmark</a>
-    <a class="link" href="#cite">Cite</a>
+    <a class="link more" href="#cite">Cite</a>
+    <button id="theme" type="button" aria-label="Switch between bright and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 2.2v17.6a8.8 8.8 0 0 1 0-17.6z"/></svg></button>
   </div>
 </nav>
 
@@ -218,6 +220,6 @@
 <footer class="wrap"><p>SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p></footer>
 
 <script src="curves.js?v=b0686aee"></script>
-<script src="site.js?v=c349c1bd"></script>
+<script src="site.js?v=80dbff37"></script>
 </body>
 </html>
