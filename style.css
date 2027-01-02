@@ -10,7 +10,7 @@ figure, p, h1, h2, h3, pre { margin: 0; }
 .wide { max-width: 1400px; }
 .narrow { max-width: 920px; }
 .failed { color: var(--failed); }
-.best { font-weight: 700; }
+.best { font-weight: 700; color: var(--spare); }
 
 nav { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
 nav .wrap { display: flex; align-items: center; gap: 28px; height: 60px; font-size: 18px; }
@@ -23,7 +23,11 @@ h1 { font-size: clamp(46px, 9vw, 112px); line-height: 1.02; letter-spacing: -0.0
 h2 { font-size: clamp(36px, 5.6vw, 72px); line-height: 1.08; text-align: center; }
 h3 { font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 8px; }
 .center { text-align: center; }
-header { padding-top: clamp(56px, 9vw, 104px); }
+/* The title stands on a video of the trained policies, darkened so that the text stays readable. */
+header { position: relative; isolation: isolate; overflow: hidden; background: #333; color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / .5); padding-block: clamp(72px, 10vw, 136px); }
+.behind { position: absolute; inset: 0; z-index: -1; height: 100%; object-fit: cover; filter: brightness(0.42); }
+header .button { border-color: #fff; color: #fff; }
+header a.button { text-shadow: none; border-color: var(--spare); color: #000; }
 .title { font-weight: 600; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.35; margin-top: 28px; text-wrap: balance; }
 .authors, .affil { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 28px; }
 .authors { max-width: 900px; margin-inline: auto; }
@@ -81,8 +85,7 @@ strong { display: block; font-size: clamp(64px, 9vw, 120px); line-height: 1; let
 #hours h3, #iter h3 { margin-bottom: 10px; }
 #hours strong, #iter strong { font-size: clamp(52px, 7vw, 88px); }
 #hours strong + p, #iter strong + p { margin: 8px 0 16px; }
-#hours .bar, #iter .bar { font-size: 19px; grid-template-columns: 66px 1fr; }
-.bar { display: grid; grid-template-columns: 58px 1fr; align-items: center; margin-top: 8px; font-size: 18px; }
+.bar { margin-top: 10px; font-size: 19px; }
 .bar > div { display: flex; align-items: center; gap: 8px; }
 .bar i { height: 30px; background: var(--sac); flex: none; }
 .bar.us i { background: var(--spare); }
@@ -184,15 +187,14 @@ footer { margin-top: 120px; padding-block: 28px; font-size: 18px; border-top: 1p
   .note { font-size: 19px; }
   th, td { height: 84px; padding: 6px 1px; }
   tbody th { font-size: 18px; padding-left: 6px; }
-  tbody th::before { width: 10px; height: 10px; margin-right: 5px; }
-  td small { font-size: 14px; }
+  tbody th::before { display: none; }
+  td small { font-size: 13px; }
   h2 { font-size: 34px; text-wrap: balance; }
   h2 br { display: none; }
   .lead { text-wrap: balance; }
   .button { padding: 10px 18px; font-size: 18px; }
   #hours, #iter { --n: 1 !important; row-gap: 36px; }
   #hours h3, #iter h3 { font-size: 24px; }
-  #hours .bar, #iter .bar { font-size: 18px; grid-template-columns: 62px 1fr; }
   .box { font-size: 17px; padding: 8px 2px; }
   .b.arrow b { white-space: normal; width: 58px; top: calc(50% - 24px); text-align: left; line-height: 1.15; }
   thead th { font-size: 14px; }

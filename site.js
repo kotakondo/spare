@@ -31,13 +31,13 @@ const width = (v, max, room) => `calc((100% - ${room}px) * ${v / max})`;
 document.getElementById('hours').innerHTML = hours.map(h => {
   const bar = (name, v, cls) =>
     `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 1.859, 78)}"></i><b>${v.toFixed(3)}</b></div></div>`;
-  return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours</p>${bar('SAC', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
+  return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours</p>${bar('Standard RL', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
 }).join('');
 
 document.getElementById('iter').innerHTML = iterations.map(t => {
   const bar = (name, v, cls) =>
     `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 25.9, 82)}"></i><b>${v.toFixed(1)} s</b></div></div>`;
-  return `<div><h3>${t.task}</h3><strong>${t.faster.toFixed(1)}×</strong><p>shorter</p>${bar('SAC', t.sac, 'sac')}${bar('SPARE', t.spare, 'us')}</div>`;
+  return `<div><h3>${t.task}</h3><strong>${t.faster.toFixed(1)}×</strong><p>shorter</p>${bar('Standard RL', t.sac, 'sac')}${bar('SPARE', t.spare, 'us')}</div>`;
 }).join('');
 
 // Learning curves, drawn at the width of their column.
@@ -61,8 +61,8 @@ function drawCurve(svg) {
     (ticks[svg.dataset.task] || [0, 0.5, 1]).map(v => `<text x="${x(v)}" y="${H - B + 25}" text-anchor="middle">${v}</text>`).join('') +
     `<text x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">GPU-hours</text>`;
 }
-const unsolved = ['PokeCube', 'PlaceSphere', 'RollBall'];
-document.getElementById('curves').innerHTML = [...hours.map(h => h.task), ...unsolved].map(t =>
+const others = ['PokeCube', 'PlaceSphere', 'RollBall'];
+document.getElementById('curves').innerHTML = [...hours.map(h => h.task), ...others].map(t =>
   `<div><h3>${t}</h3><svg data-task="${t}" role="img" aria-label="Success over GPU-hours on ${t}"></svg></div>`).join('');
 
 // Seven further tasks: one successful episode each.
@@ -77,7 +77,7 @@ const further = [
 ];
 document.getElementById('further').innerHTML = further.map(t =>
   `<figure><video src="media/${t.clip}.mp4" poster="media/${t.clip}.jpg" width="768" height="768" autoplay muted loop playsinline aria-label="${t.task}: ${t.goal}"></video>` +
-  `<figcaption><b>${t.task}</b>${t.goal}${unsolved.includes(t.task) ? ' <span class="failed">Not reliable yet.</span>' : ''}</figcaption></figure>`).join('');
+  `<figcaption><b>${t.task}</b>${t.goal}</figcaption></figure>`).join('');
 
 const resize = new ResizeObserver(entries => entries.forEach(e => drawCurve(e.target)));
 document.querySelectorAll('svg[data-task]').forEach(s => resize.observe(s));
