@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4efbec8a">
+<link rel="stylesheet" href="style.css?v=22f64bae">
 </head>
 <body>
 <!-- Before the arXiv number exists, the Paper button says "coming soon". Afterwards: fill PAPER LINK and BIBTEX below. -->
@@ -63,24 +63,24 @@
 
 <figure class="wrap wide">
   <div id="envs" role="img" aria-label="One hundred simulated environments. Ten show a rendered robot arm working with a cube. The other ninety are empty squares."></div>
-  <figcaption>Each square is one simulated environment. SPARE renders one in ten. In the others, a small network predicts the image features from the simulator state. The policy learns from every step of all of them.</figcaption>
+  <figcaption>Each square is one simulated environment. SPARE renders one in ten and predicts the image features of the rest.</figcaption>
 </figure>
 
 <section id="results" class="wrap">
-  <h2>95% success with<br>25 to 83% fewer <span class="nb">GPU-hours.</span></h2>
-  <p class="lead">On seven manipulation tasks and one locomotion task, compared with SAC, our standard visual RL baseline, which renders and encodes every frame.</p>
+  <h2>95% success with <br>25 to 83% fewer <span class="nb">GPU-hours.</span></h2>
+  <p class="lead">Compared with SAC, which renders every frame.</p>
   <div class="four" id="hours"></div>
-  <p class="note">End-to-end GPU-hours to 95% success, all pretraining included, evaluations not counted. Medians of five seeds. These are the eight tasks that both methods solve. On PullCubeTool, the seeds vary too much to tell the two apart.</p>
+  <p class="note">GPU-hours to 95% success. Medians of five seeds, pretraining included. On PullCubeTool, the difference is not clear.</p>
 
   <h3 class="sub">Success over GPU-hours</h3>
   <div class="four" id="curves"></div>
   <p class="key"><span><i class="line sac"></i>SAC</span><span><i class="line us"></i>SPARE</span></p>
-  <p class="note">Success (%). Lines are medians of five seeds and bands are their range. On AnymalC-Reach, thin lines are the seeds. Neither method solves the last three tasks reliably yet.</p>
+  <p class="note">Success (%): median and range of five seeds. On AnymalC-Reach, the thin lines are the seeds. PokeCube, PlaceSphere and RollBall are not solved reliably yet.</p>
 </section>
 
 <section id="policies" class="wrap">
   <h2>The trained policies.</h2>
-  <p class="lead">At test time, the policy takes images and the robot’s own joint readings. It does not need the simulator state.</p>
+  <p class="lead">At test time, the policy needs only images and the robot’s own joint readings.</p>
   <div class="three videos">
     <figure>
       <video src="media/pick_cube_external.mp4" poster="media/pick_cube_external.jpg" autoplay muted loop playsinline aria-label="External view: a robot arm picks up a red cube and brings it to a green goal"></video>
@@ -99,62 +99,61 @@
     </figure>
   </div>
   <div class="four" id="further"></div>
-  <p class="note">All videos show successful episodes of SPARE at half speed. For the first three tasks, the lower video is the wrist camera. PokeCube comes from the only seed of five that learned the task. On PlaceSphere and RollBall, SPARE succeeds in 78.5 and 62.2% of the episodes on average.</p>
+  <p class="note">Successful episodes at half speed. On PokeCube, only this one of five seeds learned the task. On PlaceSphere and RollBall, the average success is 78.5 and 62.2%.</p>
 </section>
 
 <section id="locomotion" class="wrap">
-  <h2>It also works on<br>a walking robot.</h2>
-  <p class="lead">A quadruped walks to a green ball. Only the camera on its body shows where the ball is.</p>
+  <h2>It also works on <br>a walking robot.</h2>
+  <p class="lead">It finds the green ball with the camera on its body, and trains with 58% fewer GPU-hours than SAC.</p>
   <div class="walk">
     <figure><video src="media/anymal_external.mp4" poster="media/anymal_external.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A red four-legged robot walks to a green ball"></video><figcaption>The robot, from outside</figcaption></figure>
     <figure><video src="media/anymal_camera.mp4" poster="media/anymal_camera.jpg" width="448" height="448" autoplay muted loop playsinline aria-label="The green ball comes closer, seen by the camera on the robot"></video><figcaption>What its camera sees</figcaption></figure>
   </div>
-  <p class="note">SPARE reaches 95% success with 58% fewer GPU-hours than SAC on this task, AnymalC-Reach. Without the camera, the same learner succeeds in at most 35% of the episodes.</p>
   <div class="walk pair">
-    <figure><video src="media/go2.mp4" poster="media/go2.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A white four-legged robot walks to a green ball"></video><figcaption>SPARE on UnitreeGo2-Reach</figcaption></figure>
-    <figure><video src="media/ant_walk.mp4" poster="media/ant_walk.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A four-legged ant walks over a grid floor"></video><figcaption>SPARE on AntWalk</figcaption></figure>
+    <figure><video src="media/go2.mp4" poster="media/go2.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A white four-legged robot walks to a green ball"></video><figcaption>UnitreeGo2-Reach</figcaption></figure>
+    <figure><video src="media/ant_walk.mp4" poster="media/ant_walk.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A four-legged ant walks over a grid floor"></video><figcaption>AntWalk</figcaption></figure>
   </div>
-  <p class="note">We also tried six other locomotion tasks, with one to five seeds each. The picture there is mixed. SPARE is cheaper on a walking ant and on a second quadruped, neither method is clearly ahead on a running ant and on two hopper tasks, and SAC is clearly better at keeping a humanoid upright.</p>
+  <p class="note">On six other locomotion tasks, the results are mixed, and SAC is clearly better on a humanoid.</p>
 </section>
 
 <section id="method" class="wrap">
-  <h2>The simulator already knows<br>the state behind every image.</h2>
-  <p class="lead">So the features of a frozen encoder can be predicted from the state, without rendering.</p>
+  <h2>The simulator already knows <br>the state behind every image.</h2>
+  <p class="lead">So its features can be predicted without rendering.</p>
 
   <div class="stages">
     <div class="stage">
       <h3>1. Compress</h3>
-      <p>Train a compressor that makes the features of a frozen DINOv3 encoder compact. Its objective is to predict the ground-truth state.</p>
-      <div class="flow">
-        <span class="photos"><img src="media/view_wrist.jpg" width="224" height="224" alt="Wrist camera"><img src="media/view_external.jpg" width="224" height="224" alt="External camera"></span><i class="arrow "><b></b></i><span class="box frozen">DINOv3 ❄&#xFE0E;</span><i class="arrow "><b></b></i><span class="box ours">Compressor</span><i class="arrow "><b></b></i><span class="box">Ground-truth state</span>
+      <p>Make the DINOv3 features compact.</p>
+      <div class="flow single">
+        <span class="p1 photos"><img src="media/view_wrist.jpg" width="224" height="224" alt="Wrist camera"><img src="media/view_external.jpg" width="224" height="224" alt="External camera"></span><i class="p2 arrow "><b></b></i><span class="p3 box frozen">DINOv3 ❄&#xFE0E;</span><i class="p4 arrow "><b></b></i><span class="p5 box ours">Compressor</span><i class="p6 arrow "><b></b></i><span class="p7 box">Ground-truth state</span>
       </div>
     </div>
     <div class="stage">
       <h3>2. Predict</h3>
-      <p>Train a small network, <em>g</em>, to predict these compact features from the simulator state.</p>
+      <p>Predict these features from the state.</p>
       <div class="flow">
-        <span class="photos"><img src="media/view_wrist.jpg" width="224" height="224" alt="Wrist camera"><img src="media/view_external.jpg" width="224" height="224" alt="External camera"></span><i class="arrow "><b></b></i><span class="box frozen">DINOv3 ❄&#xFE0E;</span><i class="arrow "><b></b></i><span class="box frozen">Compressor ❄&#xFE0E;</span><i class="arrow "><b></b></i><span class="box tall">Features<br>should match</span>
-        <span class="box">Simulator state</span><i class="arrow long"><b></b></i><span class="box ours">Predictor <em>g</em></span><i class="arrow "><b></b></i>
+        <span class="p1 photos"><img src="media/view_wrist.jpg" width="224" height="224" alt="Wrist camera"><img src="media/view_external.jpg" width="224" height="224" alt="External camera"></span><i class="p2 arrow "><b></b></i><span class="p3 box frozen">DINOv3 ❄&#xFE0E;</span><i class="p4 arrow "><b></b></i><span class="p5 box frozen">Compressor ❄&#xFE0E;</span><i class="p6 arrow "><b></b></i><span class="p7 box tall">Features<br>should match</span>
+        <span class="p1 b box">Simulator state</span><i class="p2 b arrow long"><b></b></i><span class="p5 b box ours">Predictor <em>g</em></span><i class="p6 b arrow "><b></b></i>
       </div>
     </div>
     <div class="stage">
       <h3>3. Learn</h3>
-      <p>Train one policy in every environment. The rendered frames keep training <em>g</em>, so it stays accurate as the policy changes.</p>
+      <p>Train one policy in all environments. The rendered frames keep training <em>g</em>.</p>
       <div class="flow">
-        <span id="mini" role="img" aria-label="One hundred environments, ten of them rendered"></span><i class="arrow "><b>10%</b></i><span class="box frozen">Render,<br>DINOv3 ❄&#xFE0E;</span><i class="arrow "><b></b></i><span class="box frozen feeds">Compressor ❄&#xFE0E;</span><i class="arrow "><b></b></i><span class="box ours tall">One image-based policy</span>
-        <i class="arrow long"><b>90%, state</b></i><span class="box ours">Predictor <em>g</em></span><i class="arrow "><b></b></i>
+        <span id="mini" class="p1" role="img" aria-label="One hundred environments, ten of them rendered"></span><i class="p2 arrow "><b>10%</b></i><span class="p3 box frozen">Render,<br>DINOv3 ❄&#xFE0E;</span><i class="p4 arrow "><b></b></i><span class="p5 box frozen feeds">Compressor ❄&#xFE0E;</span><i class="p6 arrow "><b></b></i><span class="p7 box ours tall">One image-based policy</span>
+        <i class="p2 b arrow long"><b>90%, state</b></i><span class="p5 b box ours">Predictor <em>g</em></span><i class="p6 b arrow "><b></b></i>
       </div>
     </div>
   </div>
   <p class="key"><span><i class="k us"></i>Trained in this stage</span><span><i class="k ice"></i>Frozen ❄&#xFE0E;</span></p>
-  <p class="note">The first two stages run once per task and take 3.5 to 7 GPU-minutes in total. All comparisons include them.</p>
+  <p class="note">Stages 1 and 2 run once per task and take 3.5 to 7 GPU-minutes in total. All comparisons include them.</p>
 </section>
 
 <section class="wrap">
-  <h2>Each training iteration is<br>2.6 to 4.9 times shorter.</h2>
+  <h2>Each training iteration is <br>2.6 to 4.9 times shorter.</h2>
   <p class="lead">SPARE renders and encodes only a tenth of the frames.</p>
   <div class="four" id="iter"></div>
-  <p class="note">Seconds per training iteration, means of five seeds. Compare within a task only, because the GPUs differ between tasks. On PickCube, StackCube and Push-T, rendering and encoding take 88 to 89% of SAC’s training time.</p>
+  <p class="note">Seconds per training iteration. The GPUs differ between tasks.</p>
 
   <h3 class="sub">Larger encoders lead to larger savings</h3>
   <div class="three big">
@@ -162,7 +161,7 @@
     <div><strong>70%</strong><p>with ViT-B<br>three seeds</p></div>
     <div><strong>78%</strong><p>with ViT-L<br>one seed</p></div>
   </div>
-  <p class="note">PickCube, end-to-end GPU-hours to 95% success, compared with SAC with the same DINOv3 encoder. Where rendering and encoding are cheaper, the saving shrinks: on a newer GPU, an RTX PRO 6000, SPARE saves 67% on StackCube and 56% on Push-T, and is level with SAC on PickCube.</p>
+  <p class="note">GPU-hours on PickCube, compared with SAC with the same encoder. On a newer GPU, rendering is cheaper and the savings are smaller.</p>
 </section>
 
 <section id="benchmark" class="wrap">
@@ -180,7 +179,7 @@
 
 <section class="wrap">
   <h2>Why render a tenth?</h2>
-  <p class="lead">With fewer rendered frames, each iteration is shorter, but learning takes more of them. With none, nothing is learned.</p>
+  <p class="lead">With fewer frames, iterations are shorter, but learning takes more of them. With none, nothing is learned.</p>
   <table class="share">
     <thead><tr><td></td><th>PickCube</th><th>StackCube</th><th>Push-T</th></tr></thead>
     <tbody>
@@ -190,7 +189,7 @@
       <tr class="us"><th>10%<small>SPARE</small></th><td class="best">0.366</td><td class="best">0.319</td><td class="best">0.280</td></tr>
     </tbody>
   </table>
-  <p class="note">GPU-hours to 95% success by the share of frames rendered during RL, medians. Lower is better. SAC and SPARE have five seeds, 2.5% has three and 0% has one. Every run is limited to 480 iterations (7.9 million steps). On StackCube and Push-T, 2.5% and 10% are level. We did not test shares between 10 and 100%.</p>
+  <p class="note">GPU-hours to 95% success, medians of five seeds (2.5%: three, 0%: one). On StackCube and Push-T, 2.5% and 10% are level.</p>
 </section>
 
 <section class="wrap narrow">
@@ -216,6 +215,6 @@
 <footer class="wrap"><p>SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p></footer>
 
 <script src="curves.js?v=b0686aee"></script>
-<script src="site.js?v=a4e2cdc5"></script>
+<script src="site.js?v=531c6f45"></script>
 </body>
 </html>

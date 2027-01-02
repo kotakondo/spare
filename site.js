@@ -30,13 +30,13 @@ const width = (v, max, room) => `calc((100% - ${room}px) * ${v / max})`;
 
 document.getElementById('hours').innerHTML = hours.map(h => {
   const bar = (name, v, cls) =>
-    `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 1.859, 62)}"></i><b>${v.toFixed(3)}</b></div></div>`;
+    `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 1.859, 78)}"></i><b>${v.toFixed(3)}</b></div></div>`;
   return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours</p>${bar('SAC', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
 }).join('');
 
 document.getElementById('iter').innerHTML = iterations.map(t => {
   const bar = (name, v, cls) =>
-    `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 25.9, 62)}"></i><b>${v.toFixed(1)} s</b></div></div>`;
+    `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 25.9, 82)}"></i><b>${v.toFixed(1)} s</b></div></div>`;
   return `<div><h3>${t.task}</h3><strong>${t.faster.toFixed(1)}×</strong><p>shorter</p>${bar('SAC', t.sac, 'sac')}${bar('SPARE', t.spare, 'us')}</div>`;
 }).join('');
 
@@ -44,7 +44,7 @@ document.getElementById('iter').innerHTML = iterations.map(t => {
 const allCurves = { ...curves, ...moreCurves };
 const ticks = { StackCube: [0, 1, 2], PullCube: [0, 0.1, 0.2], 'AnymalC-Reach': [0, 1, 2] }; // the others: 0, 0.5, 1
 function drawCurve(svg) {
-  const c = allCurves[svg.dataset.task], W = svg.clientWidth, H = svg.clientHeight, L = 34, R = 6, T = 10, B = 46;
+  const c = allCurves[svg.dataset.task], W = svg.clientWidth, H = svg.clientHeight, L = 40, R = 8, T = 12, B = 62;
   const x = v => L + (W - L - R) * v / c.max, y = v => H - B - (H - B - T) * v / 100;
   const path = (pts, k) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
   const series = name => {
@@ -57,9 +57,9 @@ function drawCurve(svg) {
   svg.innerHTML =
     `<line class="goal" x1="${L}" x2="${W - R}" y1="${y(95)}" y2="${y(95)}"/>` + series('sac') + series('spare') +
     `<path class="axis" d="M${L},${T}V${H - B}H${W - R}"/>` +
-    [0, 50, 95].map(v => `<text x="${L - 7}" y="${y(v) + 5}" text-anchor="end">${v}</text>`).join('') +
-    (ticks[svg.dataset.task] || [0, 0.5, 1]).map(v => `<text x="${x(v)}" y="${H - B + 19}" text-anchor="middle">${v}</text>`).join('') +
-    `<text x="${(L + W - R) / 2}" y="${H - 5}" text-anchor="middle">GPU-hours</text>`;
+    [0, 50, 95].map(v => `<text x="${L - 7}" y="${y(v) + 6}" text-anchor="end">${v}</text>`).join('') +
+    (ticks[svg.dataset.task] || [0, 0.5, 1]).map(v => `<text x="${x(v)}" y="${H - B + 25}" text-anchor="middle">${v}</text>`).join('') +
+    `<text x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">GPU-hours</text>`;
 }
 const unsolved = ['PokeCube', 'PlaceSphere', 'RollBall'];
 document.getElementById('curves').innerHTML = [...hours.map(h => h.task), ...unsolved].map(t =>
