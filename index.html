@@ -13,9 +13,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9542df63">
+<link rel="stylesheet" href="style.css?v=91dc0581">
 </head>
 <body>
+<video class="behind" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
 <!-- Before the arXiv number exists, the Paper button says "coming soon". Afterwards: fill PAPER LINK and BIBTEX below. -->
 
 <nav>
@@ -32,7 +33,6 @@
 
 <main id="top">
 <header class="center">
-  <video class="behind" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="wrap">
   <h1>Render a tenth.<br>Predict the rest.</h1>
   <p class="title">SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p>
@@ -113,8 +113,8 @@
     <figure><video src="media/anymal_camera.mp4" poster="media/anymal_camera.jpg" width="448" height="448" autoplay muted loop playsinline aria-label="The green ball comes closer, seen by the camera on the robot"></video><figcaption>What its camera sees</figcaption></figure>
   </div>
   <div class="walk pair">
-    <figure><video src="media/go2.mp4" poster="media/go2.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A white four-legged robot walks to a green ball"></video><figcaption>UnitreeGo2-Reach</figcaption></figure>
-    <figure><video src="media/ant_walk.mp4" poster="media/ant_walk.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A four-legged ant walks over a grid floor"></video><figcaption>AntWalk</figcaption></figure>
+    <figure><video src="media/go2.mp4" poster="media/go2.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A white four-legged robot walks to a green ball"></video><figcaption>UnitreeGo2-Reach: walk to the green ball.</figcaption></figure>
+    <figure><video src="media/ant_walk.mp4" poster="media/ant_walk.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A four-legged ant walks over a grid floor"></video><figcaption>AntWalk: walk forward. This task has no goal point.</figcaption></figure>
   </div>
   <p class="note">On six other locomotion tasks, the results are mixed, and SAC is clearly better on a humanoid.</p>
 </section>
@@ -218,6 +218,6 @@
 <footer class="wrap"><p>SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p></footer>
 
 <script src="curves.js?v=b0686aee"></script>
-<script src="site.js?v=16b15ca6"></script>
+<script src="site.js?v=c349c1bd"></script>
 </body>
 </html>

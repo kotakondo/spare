@@ -96,3 +96,8 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // The ten by ten environments in the method's diagram.
 const renderedAt = [5, 0, 8, 2, 6, 9, 4, 1, 7, 3];
 document.getElementById('mini').innerHTML = Array.from({ length: 100 }, (_, i) => `<i${renderedAt[Math.floor(i / 10)] === i % 10 ? ' class="on"' : ''}></i>`).join('');
+
+// The video behind the page is fainter below the title, where the charts and texts are.
+const dim = () => document.body.classList.toggle('reading', scrollY > innerHeight * 0.5);
+addEventListener('scroll', dim, { passive: true });
+dim();
