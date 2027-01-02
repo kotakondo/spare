@@ -8,6 +8,7 @@ const hours = [
   { task: 'PullCube', saving: 33, sac: 0.161, spare: 0.109 },
   { task: 'PullCubeTool', saving: 25, sac: 1.196, spare: 0.894 },
   { task: 'AnymalC-Reach', saving: 58, sac: 1.352, spare: 0.567 },
+  { task: 'UnitreeGo2-Reach', saving: 69, sac: 2.177, spare: 0.670 },
 ];
 // Seconds per training iteration (16,384 steps), means of five seeds. The first three: Figure 6 of the paper; the others:
 // from the GPU-hours and steps of the runs in Figures 7 and 8. faster = the ratio before rounding.
@@ -20,6 +21,7 @@ const iterations = [
   { task: 'PullCube', sac: 11.4, spare: 3.4, faster: 3.4 },
   { task: 'PullCubeTool', sac: 10.6, spare: 3.5, faster: 3.0 },
   { task: 'AnymalC-Reach', sac: 6.0, spare: 1.8, faster: 3.3 },
+  { task: 'UnitreeGo2-Reach', sac: 6.5, spare: 1.7, faster: 3.9 },
   { task: 'PokeCube', sac: 9.2, spare: 3.4, faster: 2.7 },
   { task: 'PlaceSphere', sac: 10.3, spare: 3.5, faster: 2.9 },
   { task: 'RollBall', sac: 11.3, spare: 3.4, faster: 3.3 },
@@ -30,7 +32,7 @@ const width = (v, max, room) => `calc((100% - ${room}px) * ${v / max})`;
 
 document.getElementById('hours').innerHTML = hours.map(h => {
   const bar = (name, v, cls) =>
-    `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 1.859, 84)}"></i><b>${v.toFixed(3)}</b></div></div>`;
+    `<div class="bar ${cls}"><span>${name}</span><div><i style="width:${width(v, 2.177, 84)}"></i><b>${v.toFixed(3)}</b></div></div>`;
   return `<div><h3>${h.task}</h3><strong>${h.saving}%</strong><p>fewer GPU-hours</p>${bar('SAC', h.sac, 'sac')}${bar('SPARE', h.spare, 'us')}</div>`;
 }).join('');
 
@@ -42,7 +44,7 @@ document.getElementById('iter').innerHTML = iterations.map(t => {
 
 // Learning curves, drawn at the width of their column.
 const allCurves = { ...curves, ...moreCurves };
-const ticks = { StackCube: [0, 1, 2], PullCube: [0, 0.1, 0.2], 'AnymalC-Reach': [0, 1, 2] }; // the others: 0, 0.5, 1
+const ticks = { StackCube: [0, 1, 2], PullCube: [0, 0.1, 0.2], 'AnymalC-Reach': [0, 1, 2], 'UnitreeGo2-Reach': [0, 1, 2, 3] }; // the others: 0, 0.5, 1
 function drawCurve(svg) {
   const c = allCurves[svg.dataset.task], W = svg.clientWidth, H = svg.clientHeight, L = 46, R = 12, T = 14, B = 72;
   const x = v => L + (W - L - R) * v / c.max, y = v => H - B - (H - B - T) * v / 100;

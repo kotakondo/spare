@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
-<link rel="stylesheet" href="style.css?v=3539bf3a">
+<link rel="stylesheet" href="style.css?v=edbde9a5">
 </head>
 <body>
 <video class="behind" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -80,7 +80,7 @@
   <h3 class="sub">Success over GPU-hours</h3>
   <div class="four" id="curves"></div>
   <p class="key"><span><i class="line sac"></i>SAC</span><span><i class="line us"></i>SPARE</span></p>
-  <p class="note">Success (%): median and range of five seeds. On AnymalC-Reach, the thin lines are the seeds.</p>
+  <p class="note">Success (%): median and range of five seeds. On AnymalC-Reach and UnitreeGo2-Reach, the thin lines are the seeds.</p>
 </section>
 
 <section id="policies" class="wrap">
@@ -108,17 +108,17 @@
 </section>
 
 <section id="locomotion" class="wrap">
-  <h2>It also works on <br>a walking robot.</h2>
-  <p class="lead">It finds the green ball with the camera on its body, and trains with 58% fewer GPU-hours than SAC.</p>
+  <h2>It also works on <br>walking robots.</h2>
+  <p class="lead">They find the green ball with the camera on their body. Training takes 58 and 69% fewer <span class="nb">GPU-hours</span> than with SAC.</p>
   <div class="walk">
-    <figure><video src="media/anymal_external.mp4" poster="media/anymal_external.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A red four-legged robot walks to a green ball"></video><figcaption>The robot, from outside</figcaption></figure>
+    <figure><video src="media/anymal_external.mp4" poster="media/anymal_external.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A red four-legged robot walks to a green ball"></video><figcaption>AnymalC-Reach: walk to the green ball.</figcaption></figure>
     <figure><video src="media/anymal_camera.mp4" poster="media/anymal_camera.jpg" width="448" height="448" autoplay muted loop playsinline aria-label="The green ball comes closer, seen by the camera on the robot"></video><figcaption>What its camera sees</figcaption></figure>
   </div>
   <div class="walk pair">
     <figure><video src="media/go2.mp4" poster="media/go2.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A white four-legged robot walks to a green ball"></video><figcaption>UnitreeGo2-Reach: walk to the green ball.</figcaption></figure>
     <figure><video src="media/ant_walk.mp4" poster="media/ant_walk.jpg" width="960" height="640" autoplay muted loop playsinline aria-label="A four-legged ant walks over a grid floor"></video><figcaption>AntWalk: walk forward. This task has no goal point.</figcaption></figure>
   </div>
-  <p class="note">On six other locomotion tasks, the results are mixed, and SAC is clearly better on a humanoid.</p>
+  <p class="note">SPARE reaches 90% of SAC’s best score on AntWalk with 49% fewer <span class="nb">GPU-hours.</span> On three other tasks, neither is clearly ahead, and SAC is clearly better on a humanoid.</p>
 </section>
 
 <section id="method" class="wrap">
@@ -199,7 +199,7 @@
 
 <section class="wrap narrow">
   <h2>Abstract</h2>
-  <p>Reinforcement learning (RL) from images is known to be slow, because every environment renders a frame at every step and every frame passes through a vision encoder. With a frozen DINOv3 encoder, rendering and encoding take 88 to 89% of the training time of soft actor-critic (SAC). We propose SPARE (SPArse REndering), a training scheme for vision-based robot manipulation that renders only 10% of the environments, while a single image-based policy still learns in all of them. In the other 90%, a lightweight network predicts the image features from the simulator state. At test time, the policy needs no privileged information: it takes only images and proprioception. On three ManiSkill manipulation tasks, SPARE reaches 95% success with 42, 83 and 71% fewer GPU-hours than SAC. These GPU-hours include all pretraining before RL. On a locomotion task, where a quadruped walks to a target that only its onboard camera shows, it needs 58% fewer. In addition, larger encoders lead to larger savings. On PickCube, SPARE needs 42% fewer GPU-hours than SAC with ViT-S, and 70% fewer with the larger <span class="nb">ViT-B.</span></p>
+  <p>Reinforcement learning (RL) from images is known to be slow, because every environment renders a frame at every step and every frame passes through a vision encoder. With a frozen DINOv3 encoder, rendering and encoding take 88 to 89% of the training time of soft actor-critic (SAC). We propose SPARE (SPArse REndering), a training scheme for vision-based robot manipulation that renders only 10% of the environments, while a single image-based policy still learns in all of them. In the other 90%, a lightweight network predicts the image features from the simulator state. At test time, the policy needs no privileged information: it takes only images and proprioception. On three ManiSkill manipulation tasks, SPARE reaches 95% success with 42, 83 and 71% fewer GPU-hours than SAC. These GPU-hours include all pretraining before RL. On two locomotion tasks, where a quadruped walks to a target that only its onboard camera shows, it needs 58 and 69% fewer. In addition, larger encoders lead to larger savings. On PickCube, SPARE needs 42% fewer GPU-hours than SAC with ViT-S, and 70% fewer with the larger <span class="nb">ViT-B.</span></p>
 </section>
 
 <section id="cite" class="wrap narrow">
@@ -219,7 +219,7 @@
 
 <footer class="wrap"><p>SPARE: Fast Visual Reinforcement Learning with Sparse Rendering</p></footer>
 
-<script src="curves.js?v=b0686aee"></script>
-<script src="site.js?v=80dbff37"></script>
+<script src="curves.js?v=8904a589"></script>
+<script src="site.js?v=e9da0806"></script>
 </body>
 </html>

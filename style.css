@@ -74,7 +74,7 @@ svg text { fill: var(--ink); }
 /* --n columns; a last row that is not full stands in the middle */
 .four { --n: 4; --gap: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 64px var(--gap); margin-top: 64px; }
 .four > * { width: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); }
-#curves, #further { --n: 3; --gap: 48px; }
+#hours, #curves, #further { --n: 3; --gap: 48px; }
 .four video { border-radius: 12px; }
 .four figcaption b { display: block; font-size: 32px; letter-spacing: -0.02em; }
 #further { margin-top: 56px; }
